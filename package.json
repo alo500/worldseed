@@ -1,0 +1,16 @@
+{
+  "name": "worldseed",
+  "version": "0.1.0",
+  "description": "Grow entire fictional universes from a single word.",
+  "type": "module",
+  "bin": {
+    "worldseed": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "dev": "node --watch src/cli.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0"
+  }
+}
