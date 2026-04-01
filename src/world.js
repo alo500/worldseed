@@ -6,7 +6,25 @@ const WORLD_SYSTEM = `You are a mythmaker. You construct internally consistent f
 with their own logic, aesthetics, and emotional texture. Your worlds feel lived-in,
 specific, and strange. You never explain — you evoke.`;
 
-export async function growWorld(seed) {
+export async function growWorld(seed, { conflict, crossSeed } = {}) {
+  const seedLine = crossSeed
+    ? `Seed words: "${seed}" + "${crossSeed}"`
+    : `Seed word: "${seed}"`;
+
+  const seedInstruction = crossSeed
+    ? `Grow a complete world at the genuine intersection of both seeds. The world should feel
+like it truly fuses both concepts at every level — geography, culture, physics, aesthetics —
+not merely mention them side by side. Let both seeds mutate together into something stranger
+than either alone.`
+    : `Grow a complete world from this seed. Let it mutate and become strange.`;
+
+  const conflictInstruction = conflict
+    ? `\nThis world is defined by a central conflict: "${conflict}"
+Show how this conflict warps the geography, divides factions, shapes the economy,
+and intrudes on the rhythms of daily life. The tension field and history must directly
+engage with it. The prompts should capture moments where the conflict is palpable.\n`
+    : "";
+
   const message = await client.messages.create({
     model: "claude-sonnet-4-6",
     max_tokens: 2000,
@@ -14,10 +32,10 @@ export async function growWorld(seed) {
     messages: [
       {
         role: "user",
-        content: `Seed word: "${seed}"
+        content: `${seedLine}
 
-Grow a complete world from this seed. Let it mutate and become strange.
-
+${seedInstruction}
+${conflictInstruction}
 Respond ONLY with a JSON object shaped exactly like this:
 
 {

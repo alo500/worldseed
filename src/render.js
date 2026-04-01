@@ -28,13 +28,23 @@ function tag(text) {
   return `${DIM}${SMOKE}${text}${R}`;
 }
 
-export function renderWorld(world, seed) {
+export function renderWorld(world, seed, { conflict, crossSeed } = {}) {
   const lines = [];
 
   lines.push("");
   lines.push(line("═"));
   lines.push("");
-  lines.push(`  ${GOLD}${BOLD}worldseed${R}  ${SMOKE}·  seed: "${seed}"${R}`);
+
+  if (crossSeed) {
+    lines.push(`  ${GOLD}${BOLD}worldseed${R}  ${SMOKE}·  seed: "${seed}" + "${crossSeed}"${R}`);
+  } else {
+    lines.push(`  ${GOLD}${BOLD}worldseed${R}  ${SMOKE}·  seed: "${seed}"${R}`);
+  }
+
+  if (conflict) {
+    lines.push(`  ${SMOKE}·  conflict: ${ITALIC}"${conflict}"${R}`);
+  }
+
   lines.push("");
   lines.push(`  ${WHITE}${BOLD}${world.name.toUpperCase()}${R}`);
   lines.push(`  ${ITALIC}${SMOKE}${world.logline}${R}`);
